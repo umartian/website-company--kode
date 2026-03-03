@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kodegear - Build. Scale. Automate. Transform.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/src/index.css">
+</head>
+<body class="min-h-screen bg-white selection:bg-secondary/20 selection:text-secondary font-sans text-body overflow-x-hidden">
+    
+    <!-- Background Snakes -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-[0.03]">
+        <svg class="w-full h-full" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <path class="snake-path-1" d="M-100,200 C200,100 400,300 600,200 S800,100 1100,200" stroke="var(--color-accent)" stroke-width="2" fill="none"></path>
+            <path class="snake-path-2" d="M-100,500 C200,600 400,400 600,500 S800,600 1100,500" stroke="var(--color-accent)" stroke-width="2" fill="none"></path>
+            <path class="snake-path-3" d="M-100,800 C200,700 400,900 600,800 S800,700 1100,800" stroke="var(--color-accent)" stroke-width="2" fill="none"></path>
+        </svg>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="#" onclick="navigateTo('home'); return false;" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                    <div class="w-10 h-10 bg-accent rounded-xl flex items-center justify-center shadow-lg shadow-accent/20">
+                        <i data-lucide="sparkles" class="text-white w-5 h-5"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-ink">KODEGEAR</span>
+                </a>
+                
+                <div class="hidden md:flex items-center gap-10">
+                    <button onclick="navigateTo('home')" class="nav-link text-sm font-semibold transition-colors text-secondary" data-page="home">Home</button>
+                    <button onclick="navigateTo('about')" class="nav-link text-sm font-semibold transition-colors text-description hover:text-secondary" data-page="about">About</button>
+                    <button onclick="navigateTo('services')" class="nav-link text-sm font-semibold transition-colors text-description hover:text-secondary" data-page="services">Services</button>
+                    <button onclick="navigateTo('contact')" class="nav-link text-sm font-semibold transition-colors text-description hover:text-secondary" data-page="contact">Contact</button>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-ink">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-border overflow-hidden transition-all duration-300 max-h-0">
+            <div class="p-6 flex flex-col gap-6">
+                <button onclick="navigateTo('home')" class="text-lg font-semibold text-left text-secondary" data-page="home">Home</button>
+                <button onclick="navigateTo('about')" class="text-lg font-semibold text-left text-description hover:text-secondary" data-page="about">About</button>
+                <button onclick="navigateTo('services')" class="text-lg font-semibold text-left text-description hover:text-secondary" data-page="services">Services</button>
+                <button onclick="navigateTo('contact')" class="text-lg font-semibold text-left text-description hover:text-secondary" data-page="contact">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="content" class="relative z-10">
+        <!-- Content will be injected here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-accent py-20 border-t border-white/10 relative z-10 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-8">
+                        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
+                            <i data-lucide="sparkles" class="text-accent w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-2xl tracking-tight text-white">KODEGEAR</span>
+                    </div>
+                    <p class="text-white/60 text-lg max-w-sm leading-relaxed">
+                        Building the future of business operations through AI, automation, and global talent.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-8">Company</h4>
+                    <ul class="space-y-4 text-white/60 font-medium">
+                        <li><a href="#" onclick="navigateTo('about'); return false;" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" onclick="navigateTo('services'); return false;" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" onclick="navigateTo('contact'); return false;" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-8">Connect</h4>
+                    <ul class="space-y-4 text-white/60 font-medium">
+                        <li><a href="#" class="hover:text-white transition-colors">LinkedIn</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Twitter</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-10 border-t border-white/10 flex flex-col md:flex-row justify-between gap-6 text-sm font-semibold text-white/40">
+                <p>© 2024 KODEGEAR. ALL RIGHTS RESERVED.</p>
+                <div class="flex gap-10">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
